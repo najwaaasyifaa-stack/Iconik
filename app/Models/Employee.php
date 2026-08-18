@@ -14,4 +14,12 @@ class Employee extends Model
         'address',
         'status',
     ];
+    public function user()
+    {
+        return $this->hasOne(User::class);
+    }
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
 }
