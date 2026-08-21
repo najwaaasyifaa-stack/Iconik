@@ -1,0 +1,362 @@
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* STAT CARD */
+
+.stat-card {
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* STAT ICON */
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #eef7d0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+}
+
+
+/* STAT NUMBER */
+
+.stat-card h3 {
+    font-size: 24px;
+
+    margin-bottom: 4px;
+}
+
+
+/* STAT DESCRIPTION */
+
+.stat-card p {
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   DASHBOARD DETAIL
+===================================================== */
+
+.dashboard-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* DASHBOARD CARD */
+
+.dashboard-card {
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 22px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* CARD HEADER */
+
+.dashboard-card-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.dashboard-card-header h3 {
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   DIVISION LIST
+===================================================== */
+
+.division-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+}
+
+
+/* DIVISION ITEM */
+
+.division-item {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.division-item:last-child {
+    border-bottom: none;
+}
+
+
+/* DIVISION NAME */
+
+.division-name {
+    color: #475569;
+
+    font-size: 14px;
+}
+
+
+/* DIVISION COUNT */
+
+.division-count {
+    min-width: 34px;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    background: #eef7d0;
+
+    color: #4f8f3a;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   STATUS KARYAWAN
+===================================================== */
+
+.status-list {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* STATUS ITEM */
+
+.status-item {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+
+/* STATUS LEFT */
+
+.status-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* STATUS DOT */
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    display: inline-block;
+}
+
+
+/* STATUS COLORS */
+
+.status-dot.active {
+    background: #22c55e;
+}
+
+.status-dot.leave {
+    background: #f59e0b;
+}
+
+.status-dot.resign {
+    background: #ef4444;
+}
+
+
+/* STATUS NAME */
+
+.status-name {
+    color: #475569;
+
+    font-size: 14px;
+}
+
+
+/* STATUS COUNT */
+
+.status-count {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #1f2937;
+}
+
+
+/* =====================================================
+   ACTIVITY
+===================================================== */
+
+.activity-card {
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 22px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ACTIVITY LIST */
+
+.activity-list {
+    list-style: none;
+}
+
+
+/* ACTIVITY ITEM */
+
+.activity-list li {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    color: #475569;
+
+    font-size: 14px;
+}
+
+.activity-list li:last-child {
+    border-bottom: none;
+}
+
+
+/* ACTIVITY TIME */
+
+.activity-list small {
+    flex-shrink: 0;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .dashboard-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-list li {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+}

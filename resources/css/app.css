@@ -5,14 +5,20 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-/* ========================================
-   ICONIK - GLOBAL CSS
-======================================== */
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
 }
 
 body {
@@ -21,49 +27,66 @@ body {
     color: #1f2937;
 }
 
-/* ========================================
-   LAYOUT
-======================================== */
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
 
 .app-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* ========================================
+.main-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =====================================================
    SIDEBAR
-======================================== */
+===================================================== */
 
 .sidebar {
     width: 220px;
-    background: #e8f8b8;
     min-height: 100vh;
+    background: #e8f8b8;
     padding: 28px 16px;
     flex-shrink: 0;
 }
 
-.logo {
-    font-size: 22px;
-    font-weight: 700;
-    color: #6b9f42;
-    margin-bottom: 40px;
-    padding-left: 12px;
+
+/* LOGO */
+
+.brand-logo {
+    width: 150px; /* contoh nilai width */
+    height: auto; /* contoh nilai height */
 }
 
+
+/* MENU TITLE */
+
 .menu-title {
-    font-size: 11px;
-    color: #8ba05e;
     margin: 20px 12px 10px;
+
+    font-size: 11px;
+    font-weight: 600;
+    color: #8ba05e;
     text-transform: uppercase;
 }
+
+
+/* MENU */
 
 .menu {
     list-style: none;
 }
-
 .menu li {
     margin-bottom: 6px;
 }
+
+
+/* MENU LINK */
 
 .menu a {
     display: flex;
@@ -74,12 +97,18 @@ body {
     text-decoration: none;
     color: #4b5563;
     font-size: 14px;
-    transition: 0.2s;
+    transition: 0.2s ease;
 }
+
+
+/* HOVER */
 
 .menu a:hover {
     background: rgba(255, 255, 255, 0.6);
 }
+
+
+/* ACTIVE */
 
 .menu a.active {
     background: white;
@@ -87,30 +116,23 @@ body {
     font-weight: 600;
 }
 
-/* ========================================
-   MAIN
-======================================== */
 
-.main-wrapper {
-    flex: 1;
-    min-width: 0;
-}
-
-/* ========================================
+/* =====================================================
    TOPBAR
-======================================== */
+===================================================== */
 
 .topbar {
     height: 64px;
     background: white;
     border-bottom: 1px solid #e5e7eb;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 0 28px;
 }
+
+
+/* TOPBAR SEARCH */
 
 .search-box {
     width: 240px;
@@ -122,13 +144,34 @@ body {
     border: 1px solid #e1e5eb;
     border-radius: 9px;
     outline: none;
+    font-size: 14px;
 }
+
+.search-box input:focus {
+    border-color: #84cc16;
+    box-shadow:
+        0 0 0 3px rgba(132, 204, 22, 0.12);
+}
+
+
+/* USER AREA */
 
 .user-area {
     display: flex;
     align-items: center;
     gap: 12px;
+    font-size: 14px;
 }
+
+
+/* NOTIFICATION */
+
+.notification {
+    font-size: 18px;
+}
+
+
+/* AVATAR */
 
 .user-avatar {
     width: 34px;
@@ -136,20 +179,31 @@ body {
     border-radius: 50%;
     background: #8bb477;
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-weight: bold;
 }
 
-/* ========================================
+
+/* =====================================================
    CONTENT
-======================================== */
+===================================================== */
 
 .content {
     padding: 30px;
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
 }
 
 .page-title {
@@ -159,12 +213,62 @@ body {
 
 .page-description {
     color: #64748b;
-    margin-bottom: 25px;
+    font-size: 14px;
 }
 
-/* ========================================
+
+/* =====================================================
+   GLOBAL BUTTON
+===================================================== */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #84cc16;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #65a30d;
+}
+
+
+/* SECONDARY BUTTON */
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+
+    background: #e5e7eb;
+
+    color: #374151;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+
+
+/* =====================================================
    RESPONSIVE
-======================================== */
+===================================================== */
 
 @media (max-width: 768px) {
 
@@ -179,166 +283,28 @@ body {
     .search-box {
         width: 180px;
     }
+
 }
 
-/* ==========================
-   DASHBOARD
-========================== */
 
-.stats-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-    margin-bottom:30px;
-}
+@media (max-width: 600px) {
 
-.stat-card{
-    background:white;
-    border-radius:14px;
-    padding:20px;
-    display:flex;
-    align-items:center;
-    gap:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,.05);
-}
+    .sidebar {
+        width: 160px;
 
-.stat-icon{
-    width:55px;
-    height:55px;
-    border-radius:12px;
-    background:#eef7d0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-}
-
-.stat-card h3{
-    font-size:24px;
-    margin-bottom:4px;
-}
-
-.stat-card p{
-    color:#64748b;
-    font-size:13px;
-}
-
-.activity-card{
-    background:white;
-    border-radius:14px;
-    padding:22px;
-    box-shadow:0 4px 15px rgba(0,0,0,.05);
-}
-
-.activity-card h3{
-    margin-bottom:15px;
-}
-
-.activity-list{
-    list-style:none;
-}
-
-.activity-list li{
-    padding:12px 0;
-    border-bottom:1px solid #eee;
-}
-
-.activity-list li:last-child{
-    border-bottom:none;
-}
-
-@media(max-width:900px){
-    .stats-grid{
-        grid-template-columns:repeat(2,1fr);
+        padding: 20px 10px;
     }
-}
 
-@media(max-width:600px){
-    .stats-grid{
-        grid-template-columns:1fr;
+    .content {
+        padding: 15px;
     }
-}
 
-/* ==========================
-   KARYAWAN
-========================== */
+    .topbar {
+        padding: 0 15px;
+    }
 
-.page-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:25px;
-}
+    .search-box {
+        display: none;
+    }
 
-.btn-primary{
-    background:#84cc16;
-    color:white;
-    text-decoration:none;
-    padding:11px 18px;
-    border-radius:10px;
-    font-weight:600;
-    transition:.2s;
-}
-
-.btn-primary:hover{
-    background:#65a30d;
-}
-
-.table-card{
-    background:white;
-    border-radius:14px;
-    box-shadow:0 4px 15px rgba(0,0,0,.05);
-    overflow:hidden;
-}
-
-.table-top{
-    padding:18px;
-    border-bottom:1px solid #eee;
-}
-
-.search-input{
-    width:280px;
-    padding:10px 14px;
-    border:1px solid #ddd;
-    border-radius:8px;
-    outline:none;
-}
-
-.employee-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-.employee-table th{
-    background:#eef7d0;
-    text-align:left;
-    padding:14px;
-    font-size:13px;
-}
-
-.employee-table td{
-    padding:14px;
-    border-bottom:1px solid #f1f5f9;
-    font-size:14px;
-}
-
-.badge{
-    padding:5px 12px;
-    border-radius:999px;
-    font-size:12px;
-    font-weight:600;
-}
-
-.success{
-    background:#dcfce7;
-    color:#166534;
-}
-
-.warning{
-    background:#fef3c7;
-    color:#92400e;
-}
-.search-input:focus{
-    border-color:#84cc16;
-    box-shadow:0 0 0 3px rgba(132,204,22,.15);
 }

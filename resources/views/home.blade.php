@@ -2,59 +2,107 @@
 
 @section('title', 'Dashboard')
 
+@push('styles')
+    @vite('resources/css/dashboard.css')
+@endpush
+
 @section('content')
 
-<h1 class="page-title">Dashboard</h1>
-<p class="page-description">
-    Selamat datang kembali, Admin 👋
-</p>
+<div class="dashboard-page">
 
-<div class="stats-grid">
+    {{-- ================= HEADER ================= --}}
+    <div class="page-header">
 
-    <div class="stat-card">
-        <div class="stat-icon">👥</div>
         <div>
-            <h3>128</h3>
-            <p>Total Karyawan</p>
+            <h1 class="page-title">
+                Dashboard
+            </h1>
+
+            <p class="page-description">
+                Selamat datang kembali di ICONIK 👋
+            </p>
         </div>
+
+        <div class="dashboard-date">
+            {{ now()->format('d M Y') }}
+        </div>
+
     </div>
 
-    <div class="stat-card">
-        <div class="stat-icon">✅</div>
-        <div>
-            <h3>120</h3>
-            <p>Karyawan Aktif</p>
+
+    {{-- ================= STATISTICS ================= --}}
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                👥
+            </div>
+
+            <div class="stat-info">
+                <span class="stat-label">
+                    Total Karyawan
+                </span>
+
+                <strong class="stat-value">
+                    0
+                </strong>
+            </div>
         </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                ✅
+            </div>
+
+            <div class="stat-info">
+                <span class="stat-label">
+                    Karyawan Aktif
+                </span>
+
+                <strong class="stat-value">
+                    0
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                🏢
+            </div>
+
+            <div class="stat-info">
+                <span class="stat-label">
+                    Departemen
+                </span>
+
+                <strong class="stat-value">
+                    0
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                📊
+            </div>
+
+            <div class="stat-info">
+                <span class="stat-label">
+                    Laporan
+                </span>
+
+                <strong class="stat-value">
+                    0
+                </strong>
+            </div>
+        </div>
+
     </div>
 
-    <div class="stat-card">
-        <div class="stat-icon">🏢</div>
-        <div>
-            <h3>8</h3>
-            <p>Jumlah Divisi</p>
-        </div>
-    </div>
 
-    <div class="stat-card">
-        <div class="stat-icon">📄</div>
-        <div>
-            <h3>24</h3>
-            <p>Laporan Bulan Ini</p>
-        </div>
-    </div>
-
-</div>
-
-<div class="activity-card">
-
-    <h3>Aktivitas Terbaru</h3>
-
-    <ul class="activity-list">
-        <li>Rina ditambahkan sebagai Staff Marketing</li>
-        <li>Laporan Juli berhasil dibuat</li>
-        <li>3 karyawan mengajukan cuti</li>
-    </ul>
-
-</div>
+   
 
 @endsection

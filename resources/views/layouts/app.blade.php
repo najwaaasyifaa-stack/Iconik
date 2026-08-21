@@ -2,24 +2,38 @@
 <html lang="id">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"
+    >
 
-    <title>@yield('title', 'Iconik')</title>
+    <title> @yield('title', 'Iconik')
+    </title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- CSS GLOBAL --}}
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.js'
+    ])
+
+    {{-- CSS HALAMAN --}}
+    @stack('styles')
 </head>
 
 <body>
 
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
+    {{-- ================= SIDEBAR ================= --}}
     <aside class="sidebar">
 
-        <div class="logo">
-            ICONIK
-        </div>
+        <img
+            src="{{ asset('images/logo-dashboar.png') }}"
+            alt="Logo ICONIK"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.parentElement.classList.add('logo-fallback');"
+            >
+
 
         <div class="menu-title">
             Menu
@@ -28,20 +42,23 @@
         <ul class="menu">
 
             <li>
-                <a href="/" class="active">
-                    🏠 Dashboard
+                <a href="{{ route('dashboard') }}">
+                    🏠
+                    <span>Dashboard</span>
                 </a>
             </li>
 
             <li>
-                <a href="/employees">
-                    👥 Karyawan
+                <a href="{{ route('employees.index') }}">
+                    👥
+                    <span>Karyawan</span>
                 </a>
             </li>
 
             <li>
-                <a href="#">
-                    📊 Laporan
+                <a href="{{ route('reports.index') }}">
+                    📊
+                    <span>Laporan</span>
                 </a>
             </li>
 
@@ -56,13 +73,15 @@
 
             <li>
                 <a href="#">
-                    ⚙️ Pengaturan
+                    ⚙️
+                    <span>Pengaturan</span>
                 </a>
             </li>
 
             <li>
                 <a href="#">
-                    🚪 Keluar
+                    🚪
+                    <span>Keluar</span>
                 </a>
             </li>
 
@@ -71,37 +90,43 @@
     </aside>
 
 
-    <!-- BAGIAN KANAN -->
+    {{-- ================= MAIN ================= --}}
     <div class="main-wrapper">
 
-        <!-- TOPBAR -->
+
+        {{-- ================= TOPBAR ================= --}}
         <header class="topbar">
 
             <div class="search-box">
+
                 <input
                     type="text"
                     placeholder="Cari sesuatu..."
                 >
+
             </div>
+
 
             <div class="user-area">
 
-                <span>🔔</span>
+                <span class="notification">
+                    🔔
+                </span>
 
                 <div class="user-avatar">
                     A
                 </div>
 
-                <div>
-                    <strong>Admin</strong>
-                </div>
+                <strong>
+                    Admin
+                </strong>
 
             </div>
 
         </header>
 
 
-        <!-- CONTENT -->
+        {{-- ================= CONTENT ================= --}}
         <main class="content">
 
             @yield('content')
@@ -112,5 +137,10 @@
 
 </div>
 
+
+{{-- JS HALAMAN --}}
+@stack('scripts')
+
 </body>
+
 </html>
